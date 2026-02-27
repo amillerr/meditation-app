@@ -40,8 +40,8 @@ export default function PaywallScreen({ navigation }: Props) {
         <ScrollView
           contentContainerStyle={{
             flexGrow: 1,
-            paddingHorizontal: 24,
-            paddingVertical: 24
+            paddingHorizontal: 16,
+            paddingVertical: 16
           }}
           keyboardShouldPersistTaps="handled"
         >
