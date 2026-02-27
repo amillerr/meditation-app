@@ -1,36 +1,70 @@
 import React from "react";
-import { Text, View, FlatList } from "react-native";
+import { Text, View, FlatList, ImageBackground, Pressable } from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../../App";
 import ScreenContainer from "../components/ScreenContainer";
-import { MEDITATIONS, Meditation } from "../data/meditations";
+import { SESSIONS, Session } from "../data/meditations";
 import { useSubscription } from "../context/SubscriptionContext";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Meditations">;
 
-function MeditationItem({ item }: { item: Meditation }) {
+type MeditationItemProps = {
+  item: Session;
+  isSubscribed: boolean;
+  onPressLocked: () => void;
+};
+
+function MeditationItem({ item, isSubscribed, onPressLocked }: MeditationItemProps) {
+  const locked = item.isPremium && !isSubscribed;
+
+  const handlePress = () => {
+    if (locked) {
+      onPressLocked();
+    } else {
+      // здесь позже можно навигировать на экран сессии
+    }
+  };
+
   return (
-    <View className="mb-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
-      <View className="flex-row items-center justify-between mb-1.5">
-        <Text className="flex-1 text-base font-semibold text-white">
-          {item.title}
-        </Text>
-        <Text className="text-xs text-white/60">
-          {item.durationMinutes} мин
-        </Text>
-      </View>
-      <Text className="text-[11px] uppercase tracking-[2px] text-white/40">
-        {item.level === "beginner"
-          ? "Для начинающих"
-          : item.level === "intermediate"
-          ? "Средний уровень"
-          : "Продвинутый уровень"}
-      </Text>
-    </View>
+    <Pressable onPress={handlePress} className="mb-4" accessibilityRole="button">
+      <ImageBackground
+        source={{ uri: item.image }}
+        imageStyle={{ borderRadius: 24 }}
+        style={{ borderRadius: 24 }}
+      >
+        <View
+          className={`overflow-hidden rounded-3xl px-4 py-4 ${
+            locked ? "bg-black/50" : "bg-black/35"
+          }`}
+        >
+          <View className="mb-3 flex-row items-center justify-between">
+            <View className="flex-row items-center gap-2">
+              <View className="rounded-full bg-black/60 px-2 py-1">
+                <Text className="text-[11px] font-medium text-white">
+                  {item.durationMinutes} мин
+                </Text>
+              </View>
+              {item.isPremium && (
+                <View className="flex-row items-center rounded-full bg-white/10 px-2 py-1">
+                  <Text className="mr-1 text-xs text-white">🔒</Text>
+                  <Text className="text-[11px] font-medium text-white/80">
+                    Premium
+                  </Text>
+                </View>
+              )}
+            </View>
+          </View>
+
+          <Text className="text-base font-semibold text-white">
+            {item.title}
+          </Text>
+        </View>
+      </ImageBackground>
+    </Pressable>
   );
 }
 
-export default function MeditationsScreen({}: Props) {
+export default function MeditationsScreen({ navigation }: Props) {
   const { isSubscribed } = useSubscription();
 
   return (
@@ -53,10 +87,18 @@ export default function MeditationsScreen({}: Props) {
         )}
       </View>
 
-      <FlatList
-        data={MEDITATIONS}
-        keyExtractor={(item) => item.id}
-        renderItem={({ item }) => <MeditationItem item={item} />}
+      <FlatList<Session>
+        data={SESSIONS}
+        keyExtractor={(item: Session) => item.id}
+        renderItem={({ item }: { item: Session }) => (
+          <MeditationItem
+            item={item}
+            isSubscribed={isSubscribed}
+            onPressLocked={() => {
+              navigation.navigate("Paywall");
+            }}
+          />
+        )}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{
           paddingBottom: 24
