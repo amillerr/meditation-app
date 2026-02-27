@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Text, View, ScrollView } from "react-native";
+import { Text, View, ScrollView, StyleSheet } from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
@@ -18,6 +18,8 @@ export default function PaywallScreen({ navigation }: Props) {
     try {
       setLoading(true);
       await fakePurchase();
+      // После успешной "покупки" помечаем пользователя как подписанного
+      // в глобальном контексте, чтобы разблокировать контент по всему приложению.
       subscribe();
       navigation.replace("Meditations");
     } finally {
@@ -30,19 +32,15 @@ export default function PaywallScreen({ navigation }: Props) {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
+    <SafeAreaView style={styles.safeArea}>
       <LinearGradient
         colors={["#020617", "#111827", "#1f2937"]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
-        style={{ flex: 1 }}
+        style={styles.gradient}
       >
         <ScrollView
-          contentContainerStyle={{
-            flexGrow: 1,
-            paddingHorizontal: 16,
-            paddingVertical: 16
-          }}
+          contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
         >
           <View style={{ flex: 1, justifyContent: "space-between" }}>
@@ -147,4 +145,19 @@ export default function PaywallScreen({ navigation }: Props) {
     </SafeAreaView>
   );
 }
+
+const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1
+  },
+  gradient: {
+    flex: 1
+  },
+  scrollContent: {
+    flexGrow: 1,
+    paddingHorizontal: 16,
+    paddingVertical: 16
+  }
+});
+
 

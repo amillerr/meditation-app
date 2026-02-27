@@ -3,6 +3,7 @@ import {
   ImageBackground,
   Pressable,
   PressableProps,
+  StyleSheet,
   Text,
   View
 } from "react-native";
@@ -19,6 +20,7 @@ export function SessionCard({
   isSubscribed,
   onPress,
   onPressLocked,
+  style,
   ...rest
 }: SessionCardProps) {
   const locked = session.isPremium && !isSubscribed;
@@ -38,12 +40,12 @@ export function SessionCard({
     <Pressable
       accessibilityRole="button"
       onPress={handlePress}
+      // Premium сессии визуально блокируются и перенаправляют на Paywall,
+      // пока пользователь не оформил подписку.
       style={({ pressed }) => [
-        {
-          opacity: pressed ? 0.9 : 1,
-          minHeight: 44
-        },
-        (rest as any).style
+        styles.pressable,
+        pressed && styles.pressablePressed,
+        style as any
       ]}
       className="mb-4"
       {...rest}
@@ -92,4 +94,14 @@ export function SessionCard({
     </Pressable>
   );
 }
+
+const styles = StyleSheet.create({
+  pressable: {
+    minHeight: 44
+  },
+  pressablePressed: {
+    opacity: 0.9
+  }
+});
+
 

@@ -1,5 +1,11 @@
 import React from "react";
-import { Pressable, Text, ActivityIndicator, PressableProps } from "react-native";
+import {
+  Pressable,
+  Text,
+  ActivityIndicator,
+  PressableProps,
+  StyleSheet
+} from "react-native";
 import { cn } from "../utils/cn";
 
 type PrimaryButtonProps = PressableProps & {
@@ -14,6 +20,7 @@ export default function PrimaryButton({
   variant = "primary",
   disabled,
   className,
+  style,
   ...rest
 }: PrimaryButtonProps) {
   const isDisabled = disabled || loading;
@@ -23,11 +30,9 @@ export default function PrimaryButton({
       {...rest}
       disabled={isDisabled}
       style={({ pressed }) => [
-        {
-          opacity: pressed && !isDisabled ? 0.85 : 1,
-          minHeight: 44
-        },
-        (rest as any).style
+        styles.base,
+        pressed && !isDisabled && styles.pressed,
+        style as any
       ]}
       className={cn(
         "w-full items-center justify-center rounded-2xl py-3",
@@ -52,4 +57,14 @@ export default function PrimaryButton({
     </Pressable>
   );
 }
+
+const styles = StyleSheet.create({
+  base: {
+    minHeight: 44
+  },
+  pressed: {
+    opacity: 0.85
+  }
+});
+
 
