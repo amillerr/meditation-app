@@ -22,8 +22,15 @@ export default function PrimaryButton({
     <Pressable
       {...rest}
       disabled={isDisabled}
+      style={({ pressed }) => [
+        {
+          opacity: pressed && !isDisabled ? 0.85 : 1,
+          minHeight: 44
+        },
+        (rest as any).style
+      ]}
       className={cn(
-        "w-full items-center justify-center rounded-2xl py-4",
+        "w-full items-center justify-center rounded-2xl py-3",
         variant === "primary" && "bg-primary",
         variant === "ghost" && "bg-transparent border border-white/10",
         isDisabled && "opacity-60",

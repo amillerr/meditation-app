@@ -38,6 +38,13 @@ export function SessionCard({
     <Pressable
       accessibilityRole="button"
       onPress={handlePress}
+      style={({ pressed }) => [
+        {
+          opacity: pressed ? 0.9 : 1,
+          minHeight: 44
+        },
+        (rest as any).style
+      ]}
       className="mb-4"
       {...rest}
     >
@@ -53,17 +60,23 @@ export function SessionCard({
         >
           <View className="mb-3 flex-row items-center justify-between">
             <View className="flex-row items-center gap-2">
-              <View className="rounded-full bg-black/60 px-2 py-1">
+              <View className="rounded-full bg-black/70 px-2 py-1">
                 <Text className="text-[11px] font-medium text-white">
                   {session.durationMinutes} мин
                 </Text>
               </View>
               {session.isPremium && (
-                <View className="flex-row items-center rounded-full bg-white/10 px-2 py-1">
+                <View
+                  className={`flex-row items-center rounded-full px-2 py-1 ${
+                    locked ? "bg-primary/80" : "bg-white/15"
+                  }`}
+                >
                   {!isSubscribed && (
-                    <Text className="mr-1 text-xs text-white">🔒</Text>
+                    <View className="mr-1 h-4 w-4 items-center justify-center rounded-full bg-white/95">
+                      <Text className="text-[10px] text-black">🔒</Text>
+                    </View>
                   )}
-                  <Text className="text-[11px] font-medium text-white/80">
+                  <Text className="text-[11px] font-medium text-white">
                     Premium
                   </Text>
                 </View>

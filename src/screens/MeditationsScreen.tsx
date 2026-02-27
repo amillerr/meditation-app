@@ -1,5 +1,13 @@
 import React, { useRef, useState } from "react";
-import { Animated, Easing, Pressable, Text, View, FlatList } from "react-native";
+import {
+  ActivityIndicator,
+  Animated,
+  Easing,
+  Pressable,
+  Text,
+  View,
+  FlatList
+} from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../../App";
 import ScreenContainer from "../components/ScreenContainer";
@@ -116,9 +124,12 @@ export default function MeditationsScreen({ navigation }: Props) {
 
           {loadingMood && !affirmation && (
             <View className="mt-1 w-full rounded-2xl bg-white/5 px-4 py-3">
-              <Text className="text-sm text-white/70">
-                Подбираем фразу под твое настроение...
-              </Text>
+              <View className="flex-row items-center gap-2">
+                <ActivityIndicator size="small" color="#e5e7eb" />
+                <Text className="text-sm text-white/80">
+                  Подбираем фразу под твое настроение...
+                </Text>
+              </View>
             </View>
           )}
         </View>
