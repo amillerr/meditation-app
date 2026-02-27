@@ -4,6 +4,7 @@ import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../../App";
 import ScreenContainer from "../components/ScreenContainer";
 import { MEDITATIONS, Meditation } from "../data/meditations";
+import { useSubscription } from "../context/SubscriptionContext";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Meditations">;
 
@@ -30,6 +31,8 @@ function MeditationItem({ item }: { item: Meditation }) {
 }
 
 export default function MeditationsScreen({}: Props) {
+  const { isSubscribed } = useSubscription();
+
   return (
     <ScreenContainer className="gap-6">
       <View className="gap-1">
@@ -42,6 +45,12 @@ export default function MeditationsScreen({}: Props) {
         <Text className="text-xs text-white/60">
           Короткие и удобные сессии, которые легко вписать в расписание.
         </Text>
+        {!isSubscribed && (
+          <Text className="text-[11px] text-primary mt-1">
+            У вас ограниченный доступ. Оформите подписку, чтобы открыть все
+            медитации.
+          </Text>
+        )}
       </View>
 
       <FlatList

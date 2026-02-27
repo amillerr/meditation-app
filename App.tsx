@@ -3,7 +3,7 @@ import { NavigationContainer, DefaultTheme } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-import { AppProvider } from "./src/context/AppContext";
+import { SubscriptionProvider } from "./src/context/SubscriptionContext";
 import PaywallScreen from "./src/screens/PaywallScreen";
 import MeditationsScreen from "./src/screens/MeditationsScreen";
 
@@ -26,7 +26,7 @@ export default function App() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
-        <AppProvider>
+        <SubscriptionProvider>
           <NavigationContainer theme={navigationTheme}>
             <Stack.Navigator
               initialRouteName="Paywall"
@@ -38,7 +38,7 @@ export default function App() {
               <Stack.Screen name="Meditations" component={MeditationsScreen} />
             </Stack.Navigator>
           </NavigationContainer>
-        </AppProvider>
+        </SubscriptionProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

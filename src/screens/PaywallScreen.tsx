@@ -4,20 +4,20 @@ import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import ScreenContainer from "../components/ScreenContainer";
 import PrimaryButton from "../components/PrimaryButton";
 import { RootStackParamList } from "../../App";
-import { useApp } from "../context/AppContext";
+import { useSubscription } from "../context/SubscriptionContext";
 import { fakePurchase } from "../services/api";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Paywall">;
 
 export default function PaywallScreen({ navigation }: Props) {
-  const { setHasPremium } = useApp();
+  const { subscribe } = useSubscription();
   const [loading, setLoading] = useState(false);
 
   const handleContinue = async () => {
     try {
       setLoading(true);
       await fakePurchase();
-      setHasPremium(true);
+      subscribe();
       navigation.replace("Meditations");
     } finally {
       setLoading(false);
