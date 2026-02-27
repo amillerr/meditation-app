@@ -6,7 +6,9 @@ import ScreenContainer from "../components/ScreenContainer";
 import { SESSIONS, Session } from "../data/meditations";
 import { useSubscription } from "../context/SubscriptionContext";
 import { SessionCard } from "../components/SessionCard";
-import { generateAffirmation, Mood } from "../services/ai";
+import { generateAffirmation } from "../services/aiService";
+
+type Mood = "happy" | "neutral" | "sad";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
